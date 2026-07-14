@@ -1,0 +1,4 @@
+# The landing page under web/ is a promotional site, not the product. Left in
+# the stats it outweighs the Rust it advertises, and GitHub labels this repo
+# TypeScript.
+web/** linguist-vendored
