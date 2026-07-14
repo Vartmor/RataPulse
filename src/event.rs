@@ -3,7 +3,7 @@ use std::time::Duration;
 use crossterm::event::{self, Event as TermEvent, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 
 use crate::action::Action;
-use crate::app::InputMode;
+use crate::app::{App, Dialog, InputMode, SortColumn};
 use crate::error::Result;
 
 #[derive(Debug, Clone)]
@@ -27,8 +27,9 @@ pub fn next(timeout: Duration) -> Result<Option<Event>> {
     Ok(Some(ev))
 }
 
-/// Keybindings live here and nowhere else.
-pub fn to_action(event: Event, mode: InputMode) -> Option<Action> {
+/// Keybindings live here and nowhere else. What a key does depends on the open
+/// dialog and the input mode, so the whole app is passed in — read-only.
+pub fn to_action(event: Event, app: &App) -> Option<Action> {
     let Event::Key(key) = event else {
         // Resize needs no state change; the next draw picks up the new size.
         return None;
@@ -38,9 +39,13 @@ pub fn to_action(event: Event, mode: InputMode) -> Option<Action> {
         return Some(Action::Quit);
     }
 
-    match mode {
-        InputMode::Normal => normal_mode(key),
-        InputMode::Search => search_mode(key),
+    if app.input_mode == InputMode::Search {
+        return search_mode(key);
+    }
+
+    match app.dialog {
+        Dialog::Sort => sort_dialog(key),
+        _ => normal_mode(key),
     }
 }
 
@@ -49,6 +54,7 @@ fn normal_mode(key: KeyEvent) -> Option<Action> {
         KeyCode::Char('q') => Action::Quit,
         KeyCode::Char('r') => Action::Refresh,
         KeyCode::Char(' ') => Action::TogglePause,
+        KeyCode::Char('s') => Action::OpenSort,
 
         KeyCode::Down | KeyCode::Char('j') => Action::SelectNext,
         KeyCode::Up | KeyCode::Char('k') => Action::SelectPrev,
@@ -59,6 +65,19 @@ fn normal_mode(key: KeyEvent) -> Option<Action> {
 
         KeyCode::Esc => Action::CloseDialog,
 
+        _ => return None,
+    };
+    Some(action)
+}
+
+fn sort_dialog(key: KeyEvent) -> Option<Action> {
+    let action = match key.code {
+        KeyCode::Esc | KeyCode::Char('s') | KeyCode::Char('q') => Action::CloseDialog,
+        KeyCode::Char('d') | KeyCode::Enter => Action::ToggleSortDirection,
+        KeyCode::Char(c) => {
+            let column = SortColumn::ALL.iter().find(|col| col.hotkey() == c)?;
+            Action::SetSort(*column)
+        }
         _ => return None,
     };
     Some(action)

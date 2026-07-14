@@ -38,7 +38,7 @@ fn run(mut terminal: DefaultTerminal, config: Config) -> Result<()> {
 
         let timeout = app.refresh_interval.saturating_sub(last_tick.elapsed());
         if let Some(ev) = event::next(timeout)?
-            && let Some(action) = event::to_action(ev, app.input_mode)
+            && let Some(action) = event::to_action(ev, &app)
         {
             app.update(action);
         }

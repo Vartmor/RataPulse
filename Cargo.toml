@@ -9,7 +9,7 @@ license = "MIT"
 ratatui = "0.30"
 crossterm = "0.29"
 sysinfo = "0.39"
-nix = { version = "0.31", features = ["signal", "process"] }
+nix = { version = "0.31", features = ["signal", "process", "user"] }
 color-eyre = "0.6"
 unicode-width = "0.2"
 
