@@ -47,10 +47,10 @@ export function Roadmap() {
             Exactly how far along this is
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-foreground-muted">
-            RataPulse has no users yet, because there is nothing to use yet. One
-            phase of five is finished. Here is the whole thing, including the
-            parts that don&apos;t exist — you can check every claim against the
-            commit log.
+            Two phases of five are finished, so RataPulse now shows you your
+            processes but cannot touch them. Here is the whole thing, including
+            the parts that don&apos;t exist — you can check every claim against
+            the commit log.
           </p>
         </Reveal>
 

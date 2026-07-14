@@ -125,9 +125,10 @@ export function TerminalPreview() {
         </div>
 
         <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-foreground-subtle">
-          A mockup of the Phase 2 interface — not a screenshot. Today the layout
-          renders; the numbers above are placeholders until RataPulse reads{" "}
-          <code className="font-mono text-foreground-muted">/proc</code>.
+          A mockup, not a screenshot — the rows above are made up. RataPulse now
+          reads the real ones from{" "}
+          <code className="font-mono text-foreground-muted">/proc</code>; what it
+          still cannot do is signal them.
         </p>
       </Reveal>
     </section>

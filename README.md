@@ -21,18 +21,18 @@ The goal is not to be feature-packed, but to be **understandable on first launch
 
 ## Status
 
-Under construction. Phase 1 (TUI skeleton) is done: the app starts, draws its
-header, table and footer, survives a resize down to a 40-column terminal, and
-restores the terminal on exit — including on panic. Reading real process data
-is Phase 2.
+Under construction, but usable as a read-only monitor. Phase 2 is done: the
+table lists real processes with their owner, CPU, memory and status, refreshes
+every 750 ms, sorts by any column (`s`), and keeps your cursor on the same
+process while the list churns underneath it. Sending signals is Phase 4.
 
 See [PLAN.md](PLAN.md) for the full roadmap.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | TUI skeleton, event loop, safe terminal teardown | done |
-| 2 | Read-only process table, sorting, auto refresh | next |
-| 3 | Search, details popup, help, pause | planned |
+| 2 | Read-only process table, sorting, auto refresh | done |
+| 3 | Search, details popup, help, pause | next |
 | 4 | `SIGTERM` / `SIGKILL` behind confirmation | planned |
 | 5 | Tests and packaging | planned |
 

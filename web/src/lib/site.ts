@@ -26,14 +26,14 @@ export const PHASES: {
     n: 2,
     title: "Process table",
     scope:
-      "Read-only process list from /proc, sorting by any column, auto refresh.",
-    status: "next",
+      "Read-only process list from /proc, sorting by any column, auto refresh every 750 ms. The cursor stays on its process while the list re-orders underneath it.",
+    status: "done",
   },
   {
     n: 3,
     title: "Search & details",
     scope: "Fuzzy search, per-process detail popup, help screen, pause.",
-    status: "planned",
+    status: "next",
   },
   {
     n: 4,

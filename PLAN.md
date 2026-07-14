@@ -185,23 +185,39 @@ Her tick:
 
 ## 8. Geliştirme aşamaları
 
-### Aşama 1 — Çalışan TUI iskeleti
-- [ ] Raw mode + alternate screen
-- [ ] Panik/hata durumunda bile güvenli terminal temizleme (color-eyre hook)
-- [ ] `q` ile çıkış
-- [ ] Header, boş tablo, footer
-- [ ] Terminal küçülünce alternatif görünüm (min 60x10)
+### Aşama 1 — Çalışan TUI iskeleti ✔
 
-### Aşama 2 — Salt okunur görev yöneticisi
-- [ ] CPU ve bellek özeti
-- [ ] Süreç listesi
-- [ ] Satır seçimi (`↑↓`, `j/k`, PageUp/PageDown)
-- [ ] CPU / bellek / PID / ada göre sıralama
-- [ ] Otomatik yenileme + seçim koruma
+- [x] Raw mode + alternate screen
+- [x] Panik/hata durumunda bile güvenli terminal temizleme (color-eyre hook)
+- [x] `q` ile çıkış
+- [x] Header, boş tablo, footer
+- [x] Terminal küçülünce alternatif görünüm (min 60x10)
 
-> Bu aşamanın sonunda uygulama **kullanılabilir bir süreç izleyici** olur.
+### Aşama 2 — Salt okunur görev yöneticisi ✔
+
+- [x] CPU ve bellek özeti
+- [x] Süreç listesi
+- [x] Satır seçimi (`↑↓`, `j/k`, PageUp/PageDown, `g`/`G`)
+- [x] CPU / bellek / PID / ada göre sıralama (`s` ile menü)
+- [x] Otomatik yenileme + seçim koruma
+
+sysinfo ile öğrendiğimiz üç tuzak (hepsi koda yorum olarak düşüldü):
+
+1. **CPU'yu ayrıca yenileme.** `refresh_cpu_usage()`'ı süreç yenilemesinden önce
+   çağırmak, sysinfo'nun süreç CPU'sunu böldüğü aralığı kısaltıyor ve tüm süreç
+   yüzdelerini 5-6 kat şişiriyor. Süreç yenilemesi global CPU anlık görüntüsünü
+   kendisi alıyor; tek CPU yenilemesi o olmalı.
+2. **`ProcessRefreshKind::nothing()` bile `tasks: true`.** Linux'ta her thread ayrı
+   süreç olarak listeleniyordu: 474 süreç yerine 2390 satır ve tick başına ~230 ms.
+   `.without_tasks()` ile satır sayısı `ps -e` ile birebir, tick ~25 ms.
+3. **sysinfo'nun kullanıcı listesi daemon'ları atıyor** (kabuğu `/bin/false` olanları
+   filtreliyor), yani ollama/polkitd/avahi gibi süreçlerin sahibi boş kalıyordu.
+   uid'yi `getpwuid_r` (nix) ile çözüp önbelleğe alıyoruz.
+
+> Bu aşamanın sonunda uygulama **kullanılabilir bir süreç izleyici** oldu.
 
 ### Aşama 3 — Kolay kullanım
+
 - [ ] `/` ile canlı arama
 - [ ] Detay popup'ı
 - [ ] Yardım popup'ı
@@ -210,12 +226,14 @@ Her tick:
 - [ ] Boş sonuç ve izin hatalarının gösterilmesi
 
 ### Aşama 4 — Süreç yönetimi
+
 - [ ] `SIGTERM` + onay penceresi
 - [ ] Sinyal öncesi `(pid, start_time)` doğrulaması
 - [ ] Yetki hatalarının anlaşılır gösterimi (EPERM → çökme yok)
 - [ ] `SIGKILL`: ayrı tuş, daha güçlü onay
 
 ### Aşama 5 — Test ve paketleme
+
 - [ ] Sıralama ve filtreleme birim testleri
 - [ ] Sinyal doğrulama testleri (PID reuse senaryosu)
 - [ ] 80×24, 120×30 ve dar terminal testleri

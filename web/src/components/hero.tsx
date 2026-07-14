@@ -78,7 +78,7 @@ export function Hero() {
             )}
             <span className="relative inline-flex h-2 w-2 rounded-full bg-warning" />
           </span>
-          Phase 1 of 5 — in development
+          Phase 2 of 5 — in development
           <ArrowRight className="h-3.5 w-3.5" />
         </motion.a>
 

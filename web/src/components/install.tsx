@@ -110,8 +110,8 @@ export function Install() {
                   <CopyButton />
                 </div>
                 <p className="mt-3 text-center text-xs leading-relaxed text-foreground-subtle">
-                  Requires a recent Rust toolchain and Linux. Phase 1 builds and
-                  runs — it just doesn&apos;t read real processes yet.
+                  Requires a recent Rust toolchain and Linux. It builds, runs and
+                  lists your real processes — it just can&apos;t signal them yet.
                 </p>
               </div>
 
