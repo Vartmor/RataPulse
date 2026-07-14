@@ -1,0 +1,21 @@
+[package]
+name = "ratapulse"
+version = "0.1.0"
+edition = "2024"
+description = "Your system's pulse, right in the terminal"
+license = "MIT"
+
+[dependencies]
+ratatui = "0.30"
+crossterm = "0.29"
+sysinfo = "0.39"
+nix = { version = "0.31", features = ["signal", "process"] }
+color-eyre = "0.6"
+unicode-width = "0.2"
+
+[dev-dependencies]
+insta = "1.48"
+
+[profile.release]
+lto = true
+strip = true
